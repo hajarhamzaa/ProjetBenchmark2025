@@ -1,0 +1,5 @@
+com\bench\variantc\ControllerApplication.class
+com\bench\variantc\web\CategoryController.class
+com\bench\variantc\web\CategoryItemsController.class
+com\bench\variantc\web\ItemController.class
+com\bench\variantc\bootstrap\DataLoader.class

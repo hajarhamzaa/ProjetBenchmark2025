@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="JOIN-filter ciblé" enabled="true">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="baseUrl" elementType="Argument"><stringProp name="Argument.value">${__P(baseUrl,http://localhost:8082)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="threadsStart" elementType="Argument"><stringProp name="Argument.value">${__P(threadsStart,60)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="threadsEnd" elementType="Argument"><stringProp name="Argument.value">${__P(threadsEnd,120)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="rampStepSec" elementType="Argument"><stringProp name="Argument.value">${__P(rampStepSec,480)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="influxUrl" elementType="Argument"><stringProp name="Argument.value">${__P(influx.url,http://localhost:8086)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="influxOrg" elementType="Argument"><stringProp name="Argument.value">${__P(influx.org,perf)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="influxBucket" elementType="Argument"><stringProp name="Argument.value">${__P(influx.bucket,jmeter)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+          <elementProp name="influxToken" elementType="Argument"><stringProp name="Argument.value">${__P(influx.token,changeme)}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+        </collectionProp>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Defaults" enabled="true">
+        <stringProp name="HTTPSampler.path">${baseUrl}</stringProp>
+      </ConfigTestElement>
+      <hashTree/>
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV categories" enabled="true">
+        <stringProp name="filename">categories.csv</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
+        <stringProp name="variableNames">catId</stringProp>
+        <stringProp name="shareMode">shareMode.all</stringProp>
+      </CSVDataSet>
+      <hashTree/>
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV items" enabled="true">
+        <stringProp name="filename">items.csv</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
+        <stringProp name="variableNames">itemId</stringProp>
+        <stringProp name="shareMode">shareMode.all</stringProp>
+      </CSVDataSet>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Threads" enabled="true">
+        <stringProp name="ThreadGroup.num_threads">${threadsStart}</stringProp>
+        <stringProp name="ThreadGroup.scheduler">true</stringProp>
+        <stringProp name="ThreadGroup.duration">${rampStepSec}</stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="70% GET /items?categoryId=&amp;page=&amp;size=" enabled="true">
+          <intProp name="ThroughputController.style">1</intProp>
+          <boolProp name="ThroughputController.perThread">false</boolProp>
+          <stringProp name="ThroughputController.percent">70</stringProp>
+        </ThroughputController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET items by category" enabled="true">
+            <stringProp name="HTTPSampler.method">GET</stringProp>
+            <stringProp name="HTTPSampler.path">/items</stringProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="categoryId" elementType="HTTPArgument"><stringProp name="Argument.value">${catId}</stringProp><boolProp name="HTTPArgument.use_equals">true</boolProp><stringProp name="Argument.name">categoryId</stringProp></elementProp>
+                <elementProp name="page" elementType="HTTPArgument"><stringProp name="Argument.value">0</stringProp><boolProp name="HTTPArgument.use_equals">true</boolProp><stringProp name="Argument.name">page</stringProp></elementProp>
+                <elementProp name="size" elementType="HTTPArgument"><stringProp name="Argument.value">50</stringProp><boolProp name="HTTPArgument.use_equals">true</boolProp><stringProp name="Argument.name">size</stringProp></elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree/>
+        </hashTree>
+        <ThroughputController guiclass="ThroughputControllerGui" testclass="ThroughputController" testname="30% GET /items/{id}" enabled="true">
+          <intProp name="ThroughputController.style">1</intProp>
+          <boolProp name="ThroughputController.perThread">false</boolProp>
+          <stringProp name="ThroughputController.percent">30</stringProp>
+        </ThroughputController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GET item by id" enabled="true">
+            <stringProp name="HTTPSampler.method">GET</stringProp>
+            <stringProp name="HTTPSampler.path">/items/${itemId}</stringProp>
+          </HTTPSamplerProxy>
+          <hashTree/>
+        </hashTree>
+        <BackendListener guiclass="BackendListenerGui" testclass="BackendListener" testname="InfluxDB v2" enabled="true">
+          <stringProp name="classname">org.apache.jmeter.visualizers.backend.influxdb.InfluxDBBackendListenerClient</stringProp>
+          <elementProp name="arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="influxdbMetricsSender" elementType="Argument"><stringProp name="Argument.value">org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClientV2</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+              <elementProp name="influxdbUrl" elementType="Argument"><stringProp name="Argument.value">${influxUrl}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+              <elementProp name="influxdbOrganization" elementType="Argument"><stringProp name="Argument.value">${influxOrg}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+              <elementProp name="influxdbBucket" elementType="Argument"><stringProp name="Argument.value">${influxBucket}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+              <elementProp name="influxdbToken" elementType="Argument"><stringProp name="Argument.value">${influxToken}</stringProp><stringProp name="Argument.metadata">=</stringProp></elementProp>
+            </collectionProp>
+          </elementProp>
+        </BackendListener>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

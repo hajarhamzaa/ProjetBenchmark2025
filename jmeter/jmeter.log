@@ -1,0 +1,76 @@
+2025-11-06 19:30:37,113 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2025-11-06 19:30:37,172 INFO o.a.j.JMeter: Loading user properties from: C:\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\user.properties
+2025-11-06 19:30:37,173 INFO o.a.j.JMeter: Loading system properties from: C:\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\system.properties
+2025-11-06 19:30:37,174 INFO o.a.j.JMeter: Setting JMeter property: baseUrl=http://localhost:8082
+2025-11-06 19:30:37,174 INFO o.a.j.JMeter: Setting JMeter property: influx=.url=http://localhost:8086
+2025-11-06 19:30:37,174 INFO o.a.j.JMeter: Setting JMeter property: influx=.org=perf
+2025-11-06 19:30:37,174 INFO o.a.j.JMeter: Setting JMeter property: influx=.bucket=jmeter
+2025-11-06 19:30:37,175 INFO o.a.j.JMeter: Setting JMeter property: influx=.token=RF0KFcJW8ABzMxURjubJ1LecQl9iV0PTIpaNYNfZunjo-VyphzqZ01G90dU24u3lNP8DTA62OZwVAhU50LZoIQ==
+2025-11-06 19:30:37,199 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2025-11-06 19:30:37,200 INFO o.a.j.JMeter: Version 5.6.3
+2025-11-06 19:30:37,200 INFO o.a.j.JMeter: java.version=17.0.15
+2025-11-06 19:30:37,202 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2025-11-06 19:30:37,205 INFO o.a.j.JMeter: os.name=Windows 11
+2025-11-06 19:30:37,205 INFO o.a.j.JMeter: os.arch=amd64
+2025-11-06 19:30:37,205 INFO o.a.j.JMeter: os.version=10.0
+2025-11-06 19:30:37,205 INFO o.a.j.JMeter: file.encoding=Cp1252
+2025-11-06 19:30:37,205 INFO o.a.j.JMeter: java.awt.headless=true
+2025-11-06 19:30:37,207 INFO o.a.j.JMeter: Max memory     =1073741824
+2025-11-06 19:30:37,208 INFO o.a.j.JMeter: Available Processors =8
+2025-11-06 19:30:37,239 INFO o.a.j.JMeter: Default Locale=English (EN)
+2025-11-06 19:30:37,239 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2025-11-06 19:30:37,241 INFO o.a.j.JMeter: JMeterHome=C:\apache-jmeter-5.6.3\apache-jmeter-5.6.3
+2025-11-06 19:30:37,242 INFO o.a.j.JMeter: user.dir  =C:\jmeter
+2025-11-06 19:30:37,244 INFO o.a.j.JMeter: PWD       =C:\jmeter
+2025-11-06 19:30:37,254 INFO o.a.j.JMeter: IP: 192.168.0.179 Name: DESKTOP-RAJ1GJR FullName: DESKTOP-RAJ1GJR
+2025-11-06 19:30:37,306 INFO o.a.j.s.FileServer: Default base='C:\jmeter'
+2025-11-06 19:30:37,312 INFO o.a.j.s.FileServer: Set new base='C:\jmeter'
+2025-11-06 19:30:38,115 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2025-11-06 19:30:38,244 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2025-11-06 19:30:38,256 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2025-11-06 19:30:38,266 INFO o.a.j.s.SaveService: Loading file: 4-heavy-body.jmx
+2025-11-06 19:30:38,510 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-06 19:30:38,510 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-06 19:30:38,510 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-06 19:30:38,512 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2025-11-06 19:30:38,512 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2025-11-06 19:30:38,512 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2025-11-06 19:30:38,539 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2025-11-06 19:30:38,539 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2025-11-06 19:30:38,539 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2025-11-06 19:30:38,541 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2025-11-06 19:30:38,583 INFO o.a.j.JMeter: Creating summariser <summary>
+2025-11-06 19:30:38,647 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2025-11-06 19:30:38,650 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-11-06 19:30:38,651 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2025-11-06 19:30:38,671 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2025-11-06 19:30:38,672 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2025-11-06 19:30:38,859 ERROR o.a.j.v.b.BackendListener: StandardJMeterEngine-1@1cdc973d-InfluxDB v2	Exception initialising: org.apache.jmeter.visualizers.backend.influxdb.InfluxDBBackendListenerClient
+java.lang.ClassNotFoundException: org.apache.jmeter.visualizers.backend.influxdb.InfluxDBBackendListenerClient
+	at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) ~[?:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:592) ~[?:?]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[?:?]
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:467) ~[?:?]
+	at org.apache.jmeter.visualizers.backend.BackendListener.initClass(BackendListener.java:128) [ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.visualizers.backend.BackendListener.testStarted(BackendListener.java:304) [ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.visualizers.backend.BackendListener.testStarted(BackendListener.java:280) [ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.engine.StandardJMeterEngine.notifyTestListenersOfStart(StandardJMeterEngine.java:247) [ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.engine.StandardJMeterEngine.run(StandardJMeterEngine.java:432) [ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) [?:?]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:840) [?:?]
+2025-11-06 19:30:38,901 INFO o.a.j.v.b.BackendListener: InfluxDB v2: Starting worker with class: null and queue capacity: 5000
+2025-11-06 19:30:38,903 INFO o.a.j.v.b.BackendListener: InfluxDB v2: Started  worker with class: null
+2025-11-06 19:30:38,904 INFO o.a.j.JMeter: Running test (1762453838904)
+2025-11-06 19:30:38,931 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Threads
+2025-11-06 19:30:38,932 INFO o.a.j.e.StandardJMeterEngine: Starting 0 threads for group Threads.
+2025-11-06 19:30:38,932 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2025-11-06 19:30:38,932 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=0 ramp-up=0 delayedStart=false
+2025-11-06 19:30:38,932 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2025-11-06 19:30:38,933 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2025-11-06 19:30:38,933 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2025-11-06 19:30:38,933 INFO o.a.j.v.b.BackendListener: Worker ended
+2025-11-06 19:30:38,935 INFO o.a.j.r.Summariser: summary =      0 in 00:00:00 = ******/s Avg:     0 Min: 9223372036854775807 Max: -9223372036854775808 Err:     0 (0.00%)

@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: variant-a
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["192.168.0.179:8081"]
+  - job_name: variant-c
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["192.168.0.179:8082"]
+  - job_name: variant-d
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["192.168.0.179:8083"]
+
+

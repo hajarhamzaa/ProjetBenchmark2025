@@ -1,0 +1,4 @@
+com\bench\common\entity\Category.class
+com\bench\common\repo\CategoryRepository.class
+com\bench\common\repo\ItemRepository.class
+com\bench\common\entity\Item.class

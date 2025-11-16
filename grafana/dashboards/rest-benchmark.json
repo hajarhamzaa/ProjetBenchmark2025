@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 39,
+  "title": "REST Benchmark (Prometheus)",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "RPS",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(http_server_requests_seconds_count{uri!~\".*actuator.*\"}[1m]))", "legendFormat": "{{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "p50 / p95 / p99 (ms)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "histogram_quantile(0.5, sum(rate(http_server_requests_seconds_bucket{uri!~\".*actuator.*\"}[1m])) by (le,application)) * 1000", "legendFormat": "p50 {{application}}"},
+        {"expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket{uri!~\".*actuator.*\"}[1m])) by (le,application)) * 1000", "legendFormat": "p95 {{application}}"},
+        {"expr": "histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket{uri!~\".*actuator.*\"}[1m])) by (le,application)) * 1000", "legendFormat": "p99 {{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Error rate %",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "100 * sum(rate(http_server_requests_seconds_count{status=~\"5..\",uri!~\".*actuator.*\"}[1m])) by (application) / sum(rate(http_server_requests_seconds_count{uri!~\".*actuator.*\"}[1m])) by (application)", "legendFormat": "{{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Heap used (MB)",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(jvm_memory_used_bytes{area=\"heap\"}) by (application) / 1024 / 1024", "legendFormat": "{{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "GC time (ms/s)",
+      "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(jvm_gc_pause_seconds_sum[1m])) by (application) * 1000", "legendFormat": "{{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Threads actifs",
+      "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(jvm_threads_live_threads) by (application)", "legendFormat": "{{application}}"}
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Hikari active / max",
+      "gridPos": {"x": 0, "y": 24, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(hikaricp_connections_active) by (pool,application)", "legendFormat": "active {{pool}} {{application}}"},
+        {"expr": "sum(hikaricp_connections_max) by (pool,application)", "legendFormat": "max {{pool}} {{application}}"}
+      ]
+    }
+  ],
+  "templating": {"list": []},
+  "time": {"from": "now-30m", "to": "now"}
+}
+
+
